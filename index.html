@@ -3,336 +3,415 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Eshima Uppal — Technology Analyst & Forward Deployed Engineer</title>
-<meta name="description" content="Eshima Uppal, London-based Technology Analyst at Infosys and Forward Deployed Engineer for Metro Bank UK. APIs, Kubernetes, Generative AI, Finacle/FEBA, SRE and incident management.">
+<title>Eshima Uppal — Forward Deployed Engineer</title>
+<meta name="description" content="Eshima Uppal — Technology Analyst at Infosys, Forward Deployed Engineer for Metro Bank UK. APIs, Kubernetes, Generative AI, banking platforms and reliability. Based in London.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,700;1,900&family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
-  --ink:#17142b; --muted:#5b567a; --card:rgba(255,255,255,.82);
-  --violet:#7c5cff; --pink:#ff6eb4; --teal:#22c7b8; --amber:#ffb347;
-  --radius:24px; --shadow:0 24px 60px rgba(60,40,160,.18),0 4px 14px rgba(60,40,160,.10);
+  --bg:#08080d; --bg2:#0e0e16; --ink:#f4f1ea; --muted:#a7a3b8; --faint:#6d6a80;
+  --amber:#ffb454; --coral:#ff6b4a; --violet:#8b7cff; --line:rgba(244,241,234,.13);
+  --card:rgba(255,255,255,.035);
 }
-*{box-sizing:border-box;margin:0;padding:0}
+*{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;color:var(--ink);line-height:1.6;overflow-x:hidden;
-  background:
-    radial-gradient(900px 600px at 12% -5%,rgba(124,92,255,.38),transparent 60%),
-    radial-gradient(800px 560px at 95% 8%,rgba(255,110,180,.32),transparent 60%),
-    radial-gradient(760px 620px at 55% 105%,rgba(34,199,184,.30),transparent 60%),
-    linear-gradient(160deg,#f3f0ff 0%,#fdf2f8 48%,#ecfbf8 100%);
-  background-attachment:fixed;min-height:100vh}
-h1,h2,h3{font-family:'Sora',system-ui,sans-serif;line-height:1.15}
-a{color:var(--violet)}
-:focus-visible{outline:3px solid var(--violet);outline-offset:3px;border-radius:6px}
-.wrap{max-width:1080px;margin:0 auto;padding:0 22px 80px}
-nav{display:flex;justify-content:space-between;align-items:center;padding:22px 0;flex-wrap:wrap;gap:12px}
-.logo{font-family:'Sora';font-weight:800;font-size:1.25rem;text-decoration:none;color:var(--ink)}
-.logo span{background:linear-gradient(90deg,var(--violet),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
-nav ul{display:flex;gap:20px;list-style:none;flex-wrap:wrap}
-nav a{color:var(--ink);text-decoration:none;font-weight:600;font-size:.95rem}
-nav a:hover{color:var(--violet)}
+body{background:var(--bg);color:var(--ink);font-family:'Archivo',system-ui,sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+::selection{background:var(--amber);color:#14100a}
+a{color:inherit}
+.serif{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400}
+.mono{font-family:'Space Grotesk',monospace}
 
-/* ---------- HERO ---------- */
-.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center;padding:36px 0 64px;perspective:1200px}
-.eyebrow{display:inline-block;background:#fff;border:1px solid rgba(124,92,255,.3);color:var(--violet);
-  font-weight:700;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;padding:6px 14px;border-radius:999px;margin-bottom:18px;box-shadow:0 6px 18px rgba(124,92,255,.15)}
-.hero h1{font-size:clamp(2.4rem,6vw,4rem);font-weight:800;margin-bottom:14px}
-.hero h1 .grad{background:linear-gradient(92deg,var(--violet),var(--pink) 55%,var(--amber));-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero p.lede{font-size:1.13rem;color:var(--muted);max-width:34rem;margin-bottom:26px}
-.cta{display:flex;gap:14px;flex-wrap:wrap}
-.btn{display:inline-block;padding:13px 26px;border-radius:999px;font-weight:700;text-decoration:none;transition:transform .2s,box-shadow .2s}
+/* film grain + glow */
+body::before{content:"";position:fixed;inset:0;z-index:60;pointer-events:none;opacity:.05;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.9'/%3E%3C/svg%3E")}
+.glow{position:absolute;border-radius:50%;filter:blur(110px);pointer-events:none}
+
+/* nav */
+nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;
+  padding:18px clamp(20px,4vw,56px);mix-blend-mode:difference}
+.logo{font-weight:900;letter-spacing:.14em;font-size:15px;text-decoration:none}
+.logo span{color:var(--amber)}
+.nav-links{display:flex;gap:clamp(14px,3vw,36px);font-family:'Space Grotesk',monospace;font-size:12px;letter-spacing:.18em;text-transform:uppercase}
+.nav-links a{text-decoration:none;opacity:.85;transition:opacity .25s}
+.nav-links a:hover{opacity:1;color:var(--amber)}
+@media(max-width:640px){.nav-links a:nth-child(-n+2){display:none}}
+
+/* hero */
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;
+  padding:110px clamp(20px,4vw,56px) 0;overflow:hidden}
+.hero .glow-a{width:56vw;height:56vw;background:rgba(139,124,255,.20);top:-22vw;right:-14vw}
+.hero .glow-b{width:44vw;height:44vw;background:rgba(255,107,74,.14);bottom:-18vw;left:-12vw}
+.kicker{display:flex;align-items:center;gap:14px;font-family:'Space Grotesk',monospace;font-size:12px;
+  letter-spacing:.28em;text-transform:uppercase;color:var(--amber);margin-bottom:18px}
+.kicker::before{content:"";width:44px;height:1px;background:var(--amber)}
+.hero-grid{position:relative;z-index:2;display:grid;grid-template-columns:1fr auto;align-items:end;gap:clamp(20px,4vw,64px)}
+h1{font-size:clamp(64px,13.5vw,208px);line-height:.86;font-weight:900;letter-spacing:-.02em;text-transform:uppercase}
+h1 .row{display:block;overflow:hidden}
+h1 .row>span{display:inline-block;transform:translateY(110%);animation:rise 1s cubic-bezier(.16,1,.3,1) forwards}
+h1 .row:nth-child(2)>span{animation-delay:.12s}
+h1 .outline{color:transparent;-webkit-text-stroke:2px var(--ink)}
+h1 .serif{text-transform:none;font-size:.92em;color:var(--amber);letter-spacing:0}
+@keyframes rise{to{transform:translateY(0)}}
+.hero-sub{max-width:560px;margin:28px 0 8px;font-size:clamp(16px,1.6vw,20px);line-height:1.55;color:var(--muted)}
+.hero-sub b{color:var(--ink)}
+.hero-cta{display:flex;flex-wrap:wrap;gap:14px;margin:26px 0 44px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 28px;border-radius:999px;text-decoration:none;
+  font-weight:700;font-size:15px;transition:transform .25s,background .25s,color .25s;border:1px solid var(--line)}
 .btn:hover{transform:translateY(-3px)}
-.btn-primary{background:linear-gradient(92deg,var(--violet),var(--pink));color:#fff;box-shadow:0 14px 30px rgba(160,80,220,.35)}
-.btn-ghost{background:#fff;color:var(--ink);border:1px solid rgba(23,20,43,.12);box-shadow:0 8px 20px rgba(60,40,160,.10)}
+.btn-solid{background:var(--amber);color:#171106;border-color:var(--amber)}
+.btn-solid:hover{background:#ffc478}
+.btn-ghost{background:transparent;color:var(--ink)}
+.btn-ghost:hover{border-color:var(--amber);color:var(--amber)}
 
-/* avatar stage */
-.stage{position:relative;display:flex;justify-content:center;perspective:1000px}
-.avatar-card{position:relative;transform-style:preserve-3d;transition:transform .35s ease-out;will-change:transform}
-.avatar-float{animation:float 5s ease-in-out infinite;filter:drop-shadow(0 34px 34px rgba(80,50,180,.30))}
-@keyframes float{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-16px) rotate(1.2deg)}}
-.blob{position:absolute;inset:8% 2%;background:linear-gradient(140deg,var(--violet),var(--pink) 60%,var(--amber));
-  border-radius:46% 54% 58% 42%/48% 44% 56% 52%;opacity:.9;animation:morph 10s ease-in-out infinite;z-index:-1}
-@keyframes morph{0%,100%{border-radius:46% 54% 58% 42%/48% 44% 56% 52%}50%{border-radius:56% 44% 44% 56%/44% 56% 46% 54%}}
-.chip{position:absolute;background:#fff;border-radius:16px;padding:8px 14px;font-weight:700;font-size:.85rem;
-  box-shadow:var(--shadow);transform:translateZ(70px);white-space:nowrap}
-.chip small{display:block;font-weight:600;color:var(--muted);font-size:.72rem}
-.chip-a{top:6%;left:-4%;animation:float 6s ease-in-out infinite}
-.chip-b{bottom:16%;right:-6%;animation:float 7s ease-in-out infinite reverse}
-.chip-c{bottom:-2%;left:2%;animation:float 5.5s ease-in-out infinite}
-@media(prefers-reduced-motion:reduce){.avatar-float,.blob,.chip{animation:none}}
+/* photo card + 3d avatar element */
+.photo-wrap{position:relative;perspective:1100px;margin-bottom:44px}
+.photo-card{position:relative;width:clamp(240px,26vw,380px);aspect-ratio:4/5;border-radius:22px;overflow:hidden;
+  transform-style:preserve-3d;transition:transform .35s ease;box-shadow:0 40px 90px rgba(0,0,0,.65);
+  border:1px solid rgba(255,255,255,.16)}
+.photo-card img{width:100%;height:100%;object-fit:cover;object-position:50% 18%;
+  transform:scale(1.85);transform-origin:52% 30%;filter:saturate(1.05) contrast(1.03)}
+.photo-card::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(5,5,10,.72))}
+.photo-tag{position:absolute;left:18px;bottom:16px;z-index:2;font-family:'Space Grotesk',monospace;
+  font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#fff}
+.photo-tag b{display:block;font-family:'Archivo',sans-serif;font-size:17px;letter-spacing:0;text-transform:none;margin-top:3px}
+.chip{position:absolute;z-index:3;padding:10px 16px;border-radius:999px;font-family:'Space Grotesk',monospace;
+  font-size:12px;letter-spacing:.08em;background:rgba(14,14,22,.78);border:1px solid rgba(255,255,255,.18);
+  backdrop-filter:blur(8px);white-space:nowrap;animation:float 5s ease-in-out infinite}
+.chip-1{top:6%;left:-52px;color:var(--amber)}
+.chip-2{bottom:20%;right:-44px;animation-delay:1.2s;color:#cfc8ff}
+.chip-3{top:44%;left:-70px;animation-delay:2.1s}
+@keyframes float{0%,100%{transform:translateY(0) translateZ(50px)}50%{transform:translateY(-12px) translateZ(50px)}}
+.avatar-orb{position:absolute;z-index:4;top:-34px;right:-22px;width:92px;height:92px;border-radius:50%;
+  background:radial-gradient(circle at 32% 28%,#ffe3b3,#ffb454 42%,#ff6b4a 78%,#b83a5e);
+  box-shadow:0 24px 50px rgba(255,107,74,.35),inset -12px -14px 28px rgba(0,0,0,.28),inset 8px 10px 20px rgba(255,255,255,.45);
+  display:grid;place-items:center;animation:float 6s ease-in-out infinite}
+.avatar-orb svg{width:58px;height:58px}
+@media(max-width:900px){
+  .hero-grid{grid-template-columns:1fr}
+  .photo-wrap{order:-1;margin:6px 0 26px}
+  .photo-card{width:min(320px,78vw)}
+  .chip-1{left:0}.chip-3{display:none}.chip-2{right:0}
+}
 
-/* ---------- SECTIONS / 3D CARDS ---------- */
-section{margin-top:64px}
-section h2{font-size:clamp(1.7rem,4vw,2.3rem);font-weight:800;margin-bottom:8px}
-section h2 .grad{background:linear-gradient(92deg,var(--violet),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
-.sub{color:var(--muted);margin-bottom:28px;max-width:44rem}
-.card{background:var(--card);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.7);
-  border-radius:var(--radius);box-shadow:var(--shadow);padding:30px;transform-style:preserve-3d}
-.tilt{transition:transform .3s ease-out;will-change:transform}
-.grid{display:grid;gap:22px}
-.grid-2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
-.grid-3{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
-.stat{text-align:center}
-.stat .num{font-family:'Sora';font-size:2.2rem;font-weight:800;background:linear-gradient(92deg,var(--violet),var(--pink));
-  -webkit-background-clip:text;background-clip:text;color:transparent}
-.stat .lbl{color:var(--muted);font-weight:600;font-size:.92rem}
+/* marquee */
+.marquee{border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;padding:18px 0;background:var(--bg2)}
+.marquee-track{display:flex;gap:0;width:max-content;animation:scroll 26s linear infinite}
+.marquee:hover .marquee-track{animation-play-state:paused}
+.marquee span{font-size:clamp(20px,2.6vw,34px);font-weight:800;text-transform:uppercase;letter-spacing:.02em;
+  padding:0 22px;white-space:nowrap}
+.marquee i{color:var(--amber);font-style:normal}
+@keyframes scroll{to{transform:translateX(-50%)}}
+
+/* sections */
+section{position:relative;padding:clamp(80px,11vw,150px) clamp(20px,4vw,56px)}
+.sec-head{display:flex;align-items:baseline;gap:18px;margin-bottom:clamp(36px,5vw,64px)}
+.sec-num{font-family:'Space Grotesk',monospace;color:var(--amber);font-size:13px;letter-spacing:.24em}
+h2{font-size:clamp(40px,6.4vw,88px);font-weight:900;line-height:.95;text-transform:uppercase;letter-spacing:-.01em}
+h2 .serif{text-transform:none;color:var(--amber)}
+.reveal{opacity:0;transform:translateY(44px);transition:opacity .9s ease,transform .9s cubic-bezier(.16,1,.3,1)}
+.reveal.in{opacity:1;transform:none}
+.reveal-d1{transition-delay:.12s}.reveal-d2{transition-delay:.24s}.reveal-d3{transition-delay:.36s}
+
+.manifesto{font-size:clamp(28px,4.2vw,58px);font-weight:700;line-height:1.22;max-width:1100px}
+.manifesto .dim{color:var(--faint)}
+.manifesto .hl{color:var(--amber)}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:clamp(48px,6vw,80px)}
+.stat{background:var(--bg);padding:clamp(26px,3.4vw,46px)}
+.stat .num{font-size:clamp(44px,5.6vw,84px);font-weight:900;line-height:1;color:var(--ink)}
+.stat .num em{font-style:normal;color:var(--amber)}
+.stat p{margin-top:12px;color:var(--muted);font-size:14px;line-height:1.5}
+@media(max-width:820px){.stats{grid-template-columns:repeat(2,1fr)}}
+
+/* work cards */
+.work-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;perspective:1200px}
+.work{position:relative;border:1px solid var(--line);border-radius:24px;padding:34px 30px 30px;min-height:440px;
+  display:flex;flex-direction:column;background:linear-gradient(165deg,var(--card),transparent 60%);
+  transition:transform .4s ease,border-color .4s;transform-style:preserve-3d;overflow:hidden}
+.work:hover{border-color:rgba(255,180,84,.55)}
+.work::before{content:attr(data-idx);position:absolute;top:6px;right:20px;font-size:110px;font-weight:900;
+  color:transparent;-webkit-text-stroke:1px rgba(244,241,234,.14);line-height:1}
+.work .tag{font-family:'Space Grotesk',monospace;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--amber)}
+.work h3{font-size:clamp(28px,2.6vw,38px);font-weight:900;line-height:1.05;margin:18px 0 6px;text-transform:uppercase}
+.work .org{font-family:'Instrument Serif',serif;font-style:italic;font-size:21px;color:var(--muted)}
+.work p{color:var(--muted);line-height:1.65;font-size:15.5px;margin-top:18px;flex:1}
+.work .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.work .meta span{font-family:'Space Grotesk',monospace;font-size:11.5px;padding:7px 12px;border:1px solid var(--line);border-radius:999px;color:var(--muted)}
+.work .when{margin-top:22px;padding-top:18px;border-top:1px solid var(--line);
+  font-family:'Space Grotesk',monospace;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--faint)}
+@media(max-width:980px){.work-grid{grid-template-columns:1fr}.work{min-height:0}}
+
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.skill{border-top:1px solid var(--line);padding:28px 4px 8px}
+.skill h3{font-family:'Space Grotesk',monospace;font-size:12px;letter-spacing:.26em;text-transform:uppercase;color:var(--amber);margin-bottom:16px}
+.skill ul{list-style:none;display:flex;flex-wrap:wrap;gap:10px}
+.skill li{font-size:clamp(17px,1.8vw,23px);font-weight:700;padding:8px 16px;border:1px solid var(--line);border-radius:999px;transition:.25s}
+.skill li:hover{background:var(--amber);color:#171106;border-color:var(--amber);transform:translateY(-2px)}
+@media(max-width:820px){.skills{grid-template-columns:1fr}}
 
 /* timeline */
-.job{position:relative;padding-left:34px;margin-bottom:26px}
-.job::before{content:"";position:absolute;left:9px;top:10px;bottom:-26px;width:3px;border-radius:3px;
-  background:linear-gradient(var(--violet),var(--pink),var(--teal))}
-.job:last-child::before{display:none}
-.job::after{content:"";position:absolute;left:0;top:6px;width:21px;height:21px;border-radius:50%;
-  background:linear-gradient(140deg,var(--violet),var(--pink));box-shadow:0 0 0 5px rgba(124,92,255,.18),0 8px 16px rgba(124,92,255,.35)}
-.job h3{font-size:1.22rem}
-.job .meta{color:var(--violet);font-weight:700;font-size:.92rem;margin:2px 0 8px}
-.job p,.job li{color:var(--muted)}
-.job ul{margin:8px 0 0 18px}
-.tags{display:flex;flex-wrap:wrap;gap:9px;margin-top:6px}
-.tag{background:#fff;border:1px solid rgba(124,92,255,.28);color:var(--ink);font-weight:600;font-size:.88rem;
-  padding:7px 14px;border-radius:999px;box-shadow:0 5px 14px rgba(124,92,255,.10);transition:transform .2s}
-.tag:hover{transform:translateY(-3px) rotate(-1deg)}
-.skill-card h3{margin-bottom:12px;font-size:1.08rem}
-.quote{font-size:1.02rem;color:var(--muted);font-style:italic}
-.quote b{color:var(--ink);font-style:normal}
-.contact{text-align:center;padding:52px 30px}
-.contact h2{margin-bottom:10px}
-.contact p{color:var(--muted);max-width:36rem;margin:0 auto 26px}
-footer{text-align:center;color:var(--muted);font-size:.9rem;padding:44px 0 8px}
-@media(max-width:820px){
-  .hero{grid-template-columns:1fr;text-align:center;padding-top:14px}
-  .hero p.lede{margin-inline:auto}.cta{justify-content:center}
-  .chip-a{left:0}.chip-b{right:0}
+.timeline{position:relative;max-width:980px}
+.timeline::before{content:"";position:absolute;left:9px;top:8px;bottom:8px;width:1px;
+  background:linear-gradient(180deg,var(--amber),var(--violet),transparent)}
+.t-item{position:relative;padding:0 0 52px 56px}
+.t-item::before{content:"";position:absolute;left:2px;top:10px;width:15px;height:15px;border-radius:50%;
+  background:var(--bg);border:3px solid var(--amber)}
+.t-item .yr{font-family:'Space Grotesk',monospace;font-size:12px;letter-spacing:.24em;color:var(--amber);text-transform:uppercase}
+.t-item h3{font-size:clamp(26px,3.4vw,44px);font-weight:900;text-transform:uppercase;line-height:1.05;margin:10px 0 4px}
+.t-item .where{font-family:'Instrument Serif',serif;font-style:italic;font-size:20px;color:var(--muted)}
+.t-item p{color:var(--muted);line-height:1.65;max-width:680px;margin-top:12px;font-size:16px}
+
+/* recommendations */
+.rec-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.rec{border:1px solid var(--line);border-radius:24px;padding:38px 34px;background:var(--card)}
+.rec .mark{font-family:'Instrument Serif',serif;font-size:64px;line-height:.4;color:var(--amber);display:block;margin-bottom:26px}
+.rec p{font-size:clamp(19px,2vw,25px);font-weight:600;line-height:1.45}
+.rec footer{margin-top:26px;color:var(--muted);font-size:14px;line-height:1.5}
+.rec footer b{color:var(--ink)}
+@media(max-width:820px){.rec-grid{grid-template-columns:1fr}}
+
+/* contact */
+.contact{text-align:left;overflow:hidden}
+.contact .glow-c{width:50vw;height:50vw;background:rgba(255,180,84,.13);bottom:-26vw;right:-10vw}
+.big-cta{font-size:clamp(52px,10vw,150px);font-weight:900;line-height:.9;text-transform:uppercase}
+.big-cta a{text-decoration:none;display:inline-block;transition:color .3s,transform .3s}
+.big-cta a:hover{color:var(--amber);transform:skewX(-4deg)}
+.contact-links{display:flex;flex-wrap:wrap;gap:14px;margin-top:44px}
+footer.site{padding:30px clamp(20px,4vw,56px);border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:12px;
+  justify-content:space-between;font-family:'Space Grotesk',monospace;font-size:12px;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--faint)}
+
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  h1 .row>span{transform:none}.reveal{opacity:1;transform:none}
+  .marquee-track{animation:none}
 }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <nav aria-label="Main">
-    <a class="logo" href="#top">Eshima<span> Uppal</span></a>
-    <ul>
-      <li><a href="#about">About</a></li>
-      <li><a href="#experience">Experience</a></li>
-      <li><a href="#skills">Skills</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
-  </nav>
 
-  <!-- HERO -->
-  <header class="hero" id="top">
+<nav aria-label="Main">
+  <a class="logo" href="#top">ESHIMA<span>.</span>UPPAL</a>
+  <div class="nav-links">
+    <a href="#work">Work</a><a href="#skills">Skills</a><a href="#journey">Journey</a><a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="glow glow-a"></div><div class="glow glow-b"></div>
+  <p class="kicker">London, UK — Banking Technology</p>
+  <div class="hero-grid">
     <div>
-      <span class="eyebrow">London, United Kingdom</span>
-      <h1>Hi, I'm <span class="grad">Eshima Uppal</span> 👋</h1>
-      <p class="lede">Technology Analyst at <strong>Infosys</strong> and Forward Deployed Engineer for
-        <strong>Metro Bank UK</strong> — building and testing APIs with Kubernetes and Generative AI,
-        on a foundation of Finacle/FEBA banking platforms, SRE and incident management.</p>
-      <div class="cta">
-        <a class="btn btn-primary" href="mailto:eshima.uppal@gmail.com">Get in touch</a>
-        <a class="btn btn-ghost" href="https://www.linkedin.com/in/eshima-uppal" target="_blank" rel="noopener">LinkedIn ↗</a>
-        <a class="btn btn-ghost" href="#experience">My experience</a>
+      <h1>
+        <span class="row"><span>Eshima</span></span>
+        <span class="row"><span class="outline">Uppal</span> <span class="serif">builds</span></span>
+      </h1>
+      <p class="hero-sub"><b>Forward Deployed Engineer</b> for Metro Bank UK at Infosys — building, developing and
+        testing APIs on Kubernetes, with Generative AI in the loop. Banking platforms, reliability and
+        calm incident response are my home turf.</p>
+      <div class="hero-cta">
+        <a class="btn btn-solid" href="#work">See the work ↓</a>
+        <a class="btn btn-ghost" href="mailto:eshima.uppal@gmail.com">eshima.uppal@gmail.com</a>
       </div>
     </div>
-
-    <div class="stage" aria-hidden="true">
-      <div class="avatar-card" id="avatarCard">
-        <div class="blob"></div>
-        <div class="avatar-float">
-          <!-- 3D-style avatar, drawn with SVG gradients & shading -->
-          <svg width="300" height="360" viewBox="0 0 300 360" role="img" aria-label="Illustrated 3D-style avatar of Eshima Uppal">
-            <defs>
-              <radialGradient id="skin" cx="42%" cy="34%" r="80%">
-                <stop offset="0%" stop-color="#f6c9a0"/><stop offset="70%" stop-color="#e8a878"/><stop offset="100%" stop-color="#d18d5c"/>
-              </radialGradient>
-              <linearGradient id="hair" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#4a2c20"/><stop offset="55%" stop-color="#2b1810"/><stop offset="100%" stop-color="#170c07"/>
-              </linearGradient>
-              <linearGradient id="blazer" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#8b6dff"/><stop offset="60%" stop-color="#6a45e8"/><stop offset="100%" stop-color="#4c2bb5"/>
-              </linearGradient>
-              <linearGradient id="top" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#ffffff"/><stop offset="100%" stop-color="#e9e4ff"/>
-              </linearGradient>
-              <radialGradient id="cheek" cx="50%" cy="50%" r="50%">
-                <stop offset="0%" stop-color="#ff9db8" stop-opacity=".85"/><stop offset="100%" stop-color="#ff9db8" stop-opacity="0"/>
-              </radialGradient>
-              <linearGradient id="laptop" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#3a3560"/><stop offset="100%" stop-color="#17142b"/>
-              </linearGradient>
-            </defs>
-            <!-- hair back -->
-            <path d="M62 150 C52 62 96 22 150 22 C204 22 248 62 238 150 C244 214 232 252 214 268 L86 268 C68 252 56 214 62 150Z" fill="url(#hair)"/>
-            <!-- neck & body -->
-            <rect x="134" y="196" width="32" height="44" rx="14" fill="#dd9a68"/>
-            <path d="M150 232 C104 232 66 258 56 308 L52 360 L248 360 L244 308 C234 258 196 232 150 232Z" fill="url(#blazer)"/>
-            <path d="M122 238 L150 306 L178 238 C166 232 134 232 122 238Z" fill="url(#top)"/>
-            <path d="M122 238 L150 306 L138 360 L96 360 C104 306 112 266 122 238Z" fill="#5a38cf" opacity=".55"/>
-            <path d="M178 238 L150 306 L162 360 L204 360 C196 306 188 266 178 238Z" fill="#3f24a0" opacity=".45"/>
-            <!-- necklace -->
-            <path d="M128 244 Q150 264 172 244" fill="none" stroke="#ffb347" stroke-width="4" stroke-linecap="round"/>
-            <circle cx="150" cy="258" r="6" fill="#ffb347"/>
-            <!-- face -->
-            <ellipse cx="150" cy="138" rx="66" ry="76" fill="url(#skin)"/>
-            <!-- hair front sweep -->
-            <path d="M84 132 C78 62 116 38 152 40 C196 42 222 74 216 132 C210 92 188 70 150 70 C112 70 90 94 84 132Z" fill="url(#hair)"/>
-            <path d="M84 132 C86 180 92 214 104 238 L84 244 C72 206 74 164 84 132Z" fill="url(#hair)"/>
-            <path d="M216 132 C214 180 208 214 196 238 L216 244 C228 206 226 164 216 132Z" fill="url(#hair)"/>
-            <!-- brows, eyes, lashes -->
-            <path d="M104 128 Q120 118 136 127" fill="none" stroke="#3a2115" stroke-width="5" stroke-linecap="round"/>
-            <path d="M164 127 Q180 118 196 128" fill="none" stroke="#3a2115" stroke-width="5" stroke-linecap="round"/>
-            <ellipse cx="120" cy="144" rx="11" ry="13" fill="#fff"/>
-            <ellipse cx="180" cy="144" rx="11" ry="13" fill="#fff"/>
-            <circle cx="120" cy="146" r="7" fill="#2b1810"/><circle cx="180" cy="146" r="7" fill="#2b1810"/>
-            <circle cx="123" cy="142" r="2.6" fill="#fff"/><circle cx="183" cy="142" r="2.6" fill="#fff"/>
-            <path d="M108 136 Q120 128 132 136" fill="none" stroke="#2b1810" stroke-width="4" stroke-linecap="round"/>
-            <path d="M168 136 Q180 128 192 136" fill="none" stroke="#2b1810" stroke-width="4" stroke-linecap="round"/>
-            <!-- nose, cheeks, smile -->
-            <path d="M150 152 Q156 168 149 174" fill="none" stroke="#c47f4e" stroke-width="4" stroke-linecap="round"/>
-            <ellipse cx="106" cy="176" rx="17" ry="11" fill="url(#cheek)"/>
-            <ellipse cx="194" cy="176" rx="17" ry="11" fill="url(#cheek)"/>
-            <path d="M128 188 Q150 206 172 188 Q150 196 128 188Z" fill="#b84a63"/>
-            <path d="M132 189 Q150 202 168 189 Q150 195 132 189Z" fill="#fff"/>
-            <!-- earrings -->
-            <circle cx="84" cy="168" r="6" fill="#ffb347"/><circle cx="216" cy="168" r="6" fill="#ffb347"/>
-            <!-- laptop -->
-            <g transform="rotate(-4 150 330)">
-              <rect x="94" y="296" width="112" height="72" rx="10" fill="url(#laptop)"/>
-              <rect x="103" y="305" width="94" height="54" rx="6" fill="#221d45"/>
-              <text x="150" y="340" text-anchor="middle" font-family="monospace" font-size="21" font-weight="bold" fill="#22c7b8">&lt;/&gt;</text>
-            </g>
-            <!-- sparkles -->
-            <path d="M44 92 l4 12 12 4 -12 4 -4 12 -4-12 -12-4 12-4Z" fill="#ffb347"/>
-            <path d="M252 70 l3 9 9 3 -9 3 -3 9 -3-9 -9-3 9-3Z" fill="#ff6eb4"/>
-            <circle cx="262" cy="150" r="6" fill="#22c7b8"/><circle cx="38" cy="190" r="5" fill="#7c5cff"/>
-          </svg>
-        </div>
-        <div class="chip chip-a">Forward Deployed Engineer<small>Metro Bank UK · Infosys</small></div>
-        <div class="chip chip-b">APIs · Kubernetes<small>Generative AI · CI/CD</small></div>
-        <div class="chip chip-c">Finacle · FEBA · SRE<small>Banking technology</small></div>
+    <div class="photo-wrap">
+      <div class="avatar-orb" aria-hidden="true">
+        <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <circle cx="32" cy="24" r="11" fill="#2a1608"/>
+          <path d="M12 56c3-11 11-16 20-16s17 5 20 16" fill="#2a1608"/>
+          <circle cx="27.5" cy="23" r="1.8" fill="#ffb454"/><circle cx="36.5" cy="23" r="1.8" fill="#ffb454"/>
+          <path d="M27 29c2 2 8 2 10 0" stroke="#ffb454" stroke-width="2" stroke-linecap="round"/>
+        </svg>
       </div>
-    </div>
-  </header>
-
-  <!-- ABOUT -->
-  <section id="about" aria-labelledby="about-h">
-    <h2 id="about-h">About <span class="grad">me</span></h2>
-    <p class="sub">Banking technology specialist who keeps critical systems calm — and now builds the APIs behind them.</p>
-    <div class="card tilt">
-      <p>I'm a Technology Analyst at Infosys, working as a Forward Deployed Engineer for Metro Bank UK since
-      January 2026, building, developing and testing APIs with Kubernetes, GitHub Copilot / Generative
-      AI-assisted coding and CI/CD.</p>
-      <p style="margin-top:14px">Before that, my home ground was production support and incident management in
-      banking: Support Lead and Incident Coordinator for critical production issues, part of an SRE team driving
-      stability, automation and process improvement, with deep knowledge of the Finacle suite and FEBA
-      (Finacle E-Banking Application). I'm proactive, analytical, and known for staying calm and organised
-      under pressure.</p>
-    </div>
-    <div class="grid grid-3" style="margin-top:22px">
-      <div class="card tilt stat"><div class="num">50+</div><div class="lbl">production services supported at ANZ</div></div>
-      <div class="card tilt stat"><div class="num">99.9%</div><div class="lbl">service availability maintained</div></div>
-      <div class="card tilt stat"><div class="num">40%</div><div class="lbl">reduction in mean time to resolution</div></div>
-    </div>
-  </section>
-
-  <!-- EXPERIENCE -->
-  <section id="experience" aria-labelledby="exp-h">
-    <h2 id="exp-h">Work <span class="grad">experience</span></h2>
-    <p class="sub">From banking production floors in Pune and Melbourne to forward-deployed engineering in London.</p>
-    <div class="card">
-      <article class="job">
-        <h3>Technology Analyst — Forward Deployed Engineer, Metro Bank UK</h3>
-        <p class="meta">Infosys · London, United Kingdom · Jan 2026 – Present</p>
-        <ul>
-          <li>Building, developing and testing APIs for Metro Bank UK, end-to-end delivery.</li>
-          <li>Kubernetes-based services with CI/CD pipelines.</li>
-          <li>GitHub Copilot / Generative AI-assisted coding in day-to-day development.</li>
-        </ul>
-      </article>
-      <article class="job">
-        <h3>Production / Application Support — ANZ</h3>
-        <p class="meta">Infosys · Melbourne, Australia · Nov 2024 – Nov 2025</p>
-        <ul>
-          <li>Supported 50+ production services, maintaining 99.9% availability.</li>
-          <li>Cut false alerts by 35% and reduced mean time to resolution (MTTR) by 40%.</li>
-          <li>Incident coordination, root-cause analysis and release support.</li>
-        </ul>
-      </article>
-      <article class="job">
-        <h3>Systems Engineering &amp; Banking Production Support</h3>
-        <p class="meta">Infosys · Pune, India · Aug 2019 – Nov 2022</p>
-        <ul>
-          <li>Finacle / FEBA banking application support, incident and request management.</li>
-          <li>Oracle SQL, New Relic monitoring, ServiceNow, Control-M batch/job monitoring and runbooks.</li>
-          <li>SRE practices: stability, automation and process improvement.</li>
-        </ul>
-      </article>
-      <article class="job">
-        <h3>B.Tech, Information Technology</h3>
-        <p class="meta">SRM University · 2015 – 2019</p>
-      </article>
-    </div>
-  </section>
-
-  <!-- SKILLS -->
-  <section id="skills" aria-labelledby="skills-h">
-    <h2 id="skills-h">Skills &amp; <span class="grad">toolbox</span></h2>
-    <p class="sub">The stack I reach for across engineering, reliability and banking platforms.</p>
-    <div class="grid grid-2">
-      <div class="card tilt skill-card"><h3>🚀 Engineering &amp; Delivery</h3>
-        <div class="tags"><span class="tag">API Development &amp; Testing</span><span class="tag">Kubernetes</span>
-        <span class="tag">GitHub Copilot / GenAI</span><span class="tag">CI/CD</span><span class="tag">Python</span><span class="tag">Oracle SQL</span></div></div>
-      <div class="card tilt skill-card"><h3>🛡️ Reliability &amp; Operations</h3>
-        <div class="tags"><span class="tag">SRE</span><span class="tag">Incident Management</span><span class="tag">Production Support</span>
-        <span class="tag">ServiceNow</span><span class="tag">Splunk</span><span class="tag">New Relic</span><span class="tag">Control-M</span></div></div>
-      <div class="card tilt skill-card"><h3>🏦 Banking Platforms</h3>
-        <div class="tags"><span class="tag">Finacle</span><span class="tag">FEBA</span><span class="tag">Core Banking</span>
-        <span class="tag">Banking Workflows</span><span class="tag">Change Management</span></div></div>
-      <div class="card tilt skill-card"><h3>🤝 Ways of Working</h3>
-        <div class="tags"><span class="tag">Stakeholder Coordination</span><span class="tag">Root-Cause Analysis</span>
-        <span class="tag">Team Leadership</span><span class="tag">Clear Communication</span></div></div>
-    </div>
-    <div class="grid grid-2" style="margin-top:22px">
-      <div class="card tilt"><p class="quote">“Calm, organised and dependable under pressure; methodical with complex issues
-        and a clear communicator.”<br><b>— Rodney Andonopoulos, Principal Consultant (Service Delivery)</b></p></div>
-      <div class="card tilt"><p class="quote">“Dedicated, adaptable and proactive, with strong technical skills,
-        ownership and problem-solving.”<br><b>— Saravanan Rudrakoti, Senior Manager, Infosys</b></p></div>
-    </div>
-  </section>
-
-  <!-- CONTACT -->
-  <section id="contact" aria-labelledby="contact-h">
-    <div class="card tilt contact">
-      <h2 id="contact-h">Let's <span class="grad">talk</span> 💬</h2>
-      <p>Based in London and open to conversations about banking technology, platform engineering,
-         reliability and functional roles. A downloadable PDF résumé is available on request — just ask.</p>
-      <div class="cta" style="justify-content:center">
-        <a class="btn btn-primary" href="mailto:eshima.uppal@gmail.com">eshima.uppal@gmail.com</a>
-        <a class="btn btn-ghost" href="https://www.linkedin.com/in/eshima-uppal" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <div class="photo-card" id="photoCard">
+        <img src="profile.jpg" alt="Portrait of Eshima Uppal">
+        <div class="photo-tag">Forward Deployed Engineer<b>Eshima Uppal</b></div>
       </div>
+      <span class="chip chip-1">APIs · Kubernetes</span>
+      <span class="chip chip-2">Finacle · FEBA · SRE</span>
+      <span class="chip chip-3">GenAI-assisted delivery</span>
     </div>
-  </section>
+  </div>
+</header>
 
-  <footer>© 2026 Eshima Uppal · London, United Kingdom · Built with HTML, CSS &amp; a little 3D magic ✨</footer>
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track" id="marqueeTrack">
+    <span>APIs <i>✦</i></span><span>Kubernetes <i>✦</i></span><span>Finacle <i>✦</i></span>
+    <span>FEBA <i>✦</i></span><span>Site Reliability <i>✦</i></span><span>Incident Management <i>✦</i></span>
+    <span>Generative AI <i>✦</i></span><span>CI/CD <i>✦</i></span><span>Production Support <i>✦</i></span>
+  </div>
 </div>
 
+<section id="about" aria-labelledby="about-h">
+  <div class="sec-head reveal"><span class="sec-num">01</span><h2 id="about-h">The <span class="serif">short</span> version</h2></div>
+  <p class="manifesto reveal">I keep banking systems <span class="hl">running</span>, then make them
+    <span class="hl">better</span>. <span class="dim">From core-banking production support to forward-deployed
+    API engineering in London — I work where the code meets the customer, and where uptime is not a metric,
+    it's a promise.</span></p>
+
+  <div class="stats reveal" role="list" aria-label="Career highlights in numbers">
+    <div class="stat" role="listitem"><div class="num"><span data-count="50">0</span><em>+</em></div>
+      <p>services supported in production at ANZ Melbourne</p></div>
+    <div class="stat" role="listitem"><div class="num"><span data-count="99.9" data-decimals="1">0</span><em>%</em></div>
+      <p>service availability maintained across those platforms</p></div>
+    <div class="stat" role="listitem"><div class="num"><span data-count="35">0</span><em>%</em></div>
+      <p>fewer false alerts after alert-tuning work</p></div>
+    <div class="stat" role="listitem"><div class="num"><span data-count="40">0</span><em>%</em></div>
+      <p>reduction in mean time to resolution (MTTR)</p></div>
+  </div>
+</section>
+
+<section id="work" aria-labelledby="work-h">
+  <div class="sec-head reveal"><span class="sec-num">02</span><h2 id="work-h">Selected <span class="serif">work</span></h2></div>
+  <div class="work-grid">
+    <article class="work tilt reveal" data-idx="01">
+      <span class="tag">Forward Deployed Engineering</span>
+      <h3>Metro Bank UK</h3>
+      <p class="org">via Infosys, London</p>
+      <p>Embedded with the bank's teams building, developing and testing APIs end to end — Kubernetes-based
+        delivery, CI/CD pipelines and GitHub Copilot / Generative AI-assisted coding to ship faster without
+        dropping the quality bar.</p>
+      <div class="meta"><span>APIs</span><span>Kubernetes</span><span>GitHub Copilot</span><span>CI/CD</span></div>
+      <p class="when">Jan 2026 — Present</p>
+    </article>
+
+    <article class="work tilt reveal reveal-d1" data-idx="02">
+      <span class="tag">Reliability &amp; Production Support</span>
+      <h3>ANZ Melbourne</h3>
+      <p class="org">production &amp; application support</p>
+      <p>Kept 50+ production services at 99.9% availability. Tuned monitoring to cut false alerts by 35% and
+        drove incident response improvements that reduced MTTR by 40%.</p>
+      <div class="meta"><span>SRE</span><span>Incident Mgmt</span><span>Monitoring</span><span>50+ services</span></div>
+      <p class="when">Nov 2024 — Nov 2025</p>
+    </article>
+
+    <article class="work tilt reveal reveal-d2" data-idx="03">
+      <span class="tag">Core Banking Platforms</span>
+      <h3>Finacle &amp; FEBA</h3>
+      <p class="org">Infosys, Pune</p>
+      <p>Production support for core-banking platforms — Oracle SQL investigations, New Relic observability,
+        ServiceNow incident and request management, Control-M batch scheduling and runbooks that made
+        3 a.m. pages rarer and shorter.</p>
+      <div class="meta"><span>Finacle</span><span>FEBA</span><span>Oracle SQL</span><span>ServiceNow</span></div>
+      <p class="when">Aug 2019 — Nov 2022</p>
+    </article>
+  </div>
+</section>
+
+<section id="skills" aria-labelledby="skills-h">
+  <div class="sec-head reveal"><span class="sec-num">03</span><h2 id="skills-h">The <span class="serif">toolkit</span></h2></div>
+  <div class="skills">
+    <div class="skill reveal"><h3>Engineering</h3>
+      <ul><li>APIs</li><li>Kubernetes</li><li>CI/CD</li><li>Python</li><li>Oracle SQL</li><li>GitHub Copilot</li><li>Generative AI</li></ul></div>
+    <div class="skill reveal reveal-d1"><h3>Reliability</h3>
+      <ul><li>SRE</li><li>Incident Management</li><li>Production Support</li><li>Splunk</li><li>New Relic</li><li>Control-M</li></ul></div>
+    <div class="skill reveal"><h3>Banking Platforms</h3>
+      <ul><li>Finacle</li><li>FEBA</li><li>Core Banking</li><li>Payments</li><li>ServiceNow</li></ul></div>
+    <div class="skill reveal reveal-d1"><h3>Ways of Working</h3>
+      <ul><li>Forward Deployed Delivery</li><li>Stakeholder Management</li><li>Runbooks</li><li>Root-Cause Analysis</li></ul></div>
+  </div>
+</section>
+
+<section id="journey" aria-labelledby="journey-h">
+  <div class="sec-head reveal"><span class="sec-num">04</span><h2 id="journey-h">How I <span class="serif">got here</span></h2></div>
+  <div class="timeline">
+    <div class="t-item reveal">
+      <span class="yr">2015 — 2019 · Chennai</span>
+      <h3>B.Tech, Information Technology</h3>
+      <p class="where">SRM University</p>
+      <p>The foundation — four years of computer science and a first taste of building systems people rely on.</p>
+    </div>
+    <div class="t-item reveal">
+      <span class="yr">2019 — 2022 · Pune</span>
+      <h3>Banking Production Support</h3>
+      <p class="where">Infosys</p>
+      <p>Straight into the deep end: Finacle and FEBA core-banking platforms, batch schedules, SQL forensics
+        and incident management where every minute of downtime is measured in customers.</p>
+    </div>
+    <div class="t-item reveal">
+      <span class="yr">2024 — 2025 · Melbourne</span>
+      <h3>Reliability at Scale</h3>
+      <p class="where">ANZ</p>
+      <p>Production and application support across 50+ services — 99.9% availability, 35% fewer false alerts,
+        40% faster resolution. Reliability stopped being a job and became a craft.</p>
+    </div>
+    <div class="t-item reveal">
+      <span class="yr">2026 — Now · London</span>
+      <h3>Forward Deployed Engineer</h3>
+      <p class="where">Infosys for Metro Bank UK</p>
+      <p>Now on the building side of the fence: APIs, Kubernetes and AI-assisted delivery, embedded with the
+        bank — carrying everything production support taught me into how systems get designed.</p>
+    </div>
+  </div>
+</section>
+
+<section id="words" aria-labelledby="words-h">
+  <div class="sec-head reveal"><span class="sec-num">05</span><h2 id="words-h">Kind <span class="serif">words</span></h2></div>
+  <div class="rec-grid">
+    <div class="rec reveal"><span class="mark">“</span>
+      <p>Calm, organised and dependable under pressure; methodical with complex issues and a clear communicator.</p>
+      <footer><b>Rodney Andonopoulos</b><br>Principal Consultant, Service Delivery — via LinkedIn</footer></div>
+    <div class="rec reveal reveal-d1"><span class="mark">“</span>
+      <p>Dedicated, adaptable and proactive, with strong technical skills, ownership and problem-solving.</p>
+      <footer><b>Saravanan Rudrakoti</b><br>Senior Manager, Infosys — via LinkedIn</footer></div>
+  </div>
+</section>
+
+<section id="contact" class="contact" aria-labelledby="contact-h">
+  <div class="glow glow-c"></div>
+  <div class="sec-head reveal"><span class="sec-num">06</span><h2 id="contact-h">Say <span class="serif">hello</span></h2></div>
+  <p class="big-cta reveal"><a href="mailto:eshima.uppal@gmail.com">Let's talk →</a></p>
+  <p class="hero-sub reveal">Based in London. Open to conversations about banking technology, APIs,
+    reliability — and where Generative AI genuinely helps teams ship.</p>
+  <div class="contact-links reveal">
+    <a class="btn btn-solid" href="mailto:eshima.uppal@gmail.com">Email me</a>
+    <a class="btn btn-ghost" href="https://www.linkedin.com/in/eshima-uppal" target="_blank" rel="noopener">LinkedIn ↗</a>
+    <a class="btn btn-ghost" href="https://github.com/eshimauppal" target="_blank" rel="noopener">GitHub ↗</a>
+  </div>
+</section>
+
+<footer class="site">
+  <span>© Eshima Uppal — London, UK</span>
+  <span>Technology Analyst · Infosys</span>
+  <span>Built with intent</span>
+</footer>
+
 <script>
-// Parallax 3D tilt — avatar + cards follow the mouse; respects reduced-motion & touch.
-(function(){
-  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (reduce || !window.matchMedia('(hover: hover)').matches) return;
-  function tilt(el, max){
-    el.addEventListener('mousemove', function(e){
-      var r = el.getBoundingClientRect();
-      var x = (e.clientX - r.left) / r.width - .5;
-      var y = (e.clientY - r.top) / r.height - .5;
-      el.style.transform = 'rotateY(' + (x*max) + 'deg) rotateX(' + (-y*max) + 'deg)';
-    });
-    el.addEventListener('mouseleave', function(){ el.style.transform = ''; });
-  }
-  var avatar = document.getElementById('avatarCard');
-  if (avatar) tilt(avatar, 16);
-  document.querySelectorAll('.tilt').forEach(function(c){ tilt(c, 6); });
-})();
+// duplicate marquee for seamless loop
+const track=document.getElementById('marqueeTrack');
+track.innerHTML+=track.innerHTML;
+
+// scroll reveal
+const io=new IntersectionObserver(es=>es.forEach(e=>{
+  if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}
+}),{threshold:.14});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+// animated counters
+const cio=new IntersectionObserver(es=>es.forEach(e=>{
+  if(!e.isIntersecting)return; cio.unobserve(e.target);
+  const el=e.target,end=parseFloat(el.dataset.count),dec=parseInt(el.dataset.decimals||0),t0=performance.now(),dur=1600;
+  (function tick(t){const p=Math.min((t-t0)/dur,1),ease=1-Math.pow(1-p,3);
+    el.textContent=(end*ease).toFixed(dec);
+    if(p<1)requestAnimationFrame(tick)})(t0);
+}),{threshold:.5});
+document.querySelectorAll('[data-count]').forEach(el=>cio.observe(el));
+
+// 3D tilt (photo + work cards), pointer devices only
+if(matchMedia('(hover:hover) and (pointer:fine)').matches &&
+   !matchMedia('(prefers-reduced-motion: reduce)').matches){
+  const tilt=(el,max)=>{ if(!el)return;
+    el.addEventListener('mousemove',e=>{const r=el.getBoundingClientRect(),
+      x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5;
+      el.style.transform=`rotateY(${x*max}deg) rotateX(${-y*max}deg)`});
+    el.addEventListener('mouseleave',()=>el.style.transform='');
+  };
+  tilt(document.getElementById('photoCard'),14);
+  document.querySelectorAll('.work.tilt').forEach(el=>tilt(el,6));
+}
 </script>
 </body>
 </html>
