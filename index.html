@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Eshima Uppal — Technology Analyst & Forward Deployed Engineer</title>
+<meta name="description" content="Eshima Uppal, London-based Technology Analyst at Infosys and Forward Deployed Engineer for Metro Bank UK. APIs, Kubernetes, Generative AI, Finacle/FEBA, SRE and incident management.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#17142b; --muted:#5b567a; --card:rgba(255,255,255,.82);
+  --violet:#7c5cff; --pink:#ff6eb4; --teal:#22c7b8; --amber:#ffb347;
+  --radius:24px; --shadow:0 24px 60px rgba(60,40,160,.18),0 4px 14px rgba(60,40,160,.10);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;color:var(--ink);line-height:1.6;overflow-x:hidden;
+  background:
+    radial-gradient(900px 600px at 12% -5%,rgba(124,92,255,.38),transparent 60%),
+    radial-gradient(800px 560px at 95% 8%,rgba(255,110,180,.32),transparent 60%),
+    radial-gradient(760px 620px at 55% 105%,rgba(34,199,184,.30),transparent 60%),
+    linear-gradient(160deg,#f3f0ff 0%,#fdf2f8 48%,#ecfbf8 100%);
+  background-attachment:fixed;min-height:100vh}
+h1,h2,h3{font-family:'Sora',system-ui,sans-serif;line-height:1.15}
+a{color:var(--violet)}
+:focus-visible{outline:3px solid var(--violet);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px 80px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:22px 0;flex-wrap:wrap;gap:12px}
+.logo{font-family:'Sora';font-weight:800;font-size:1.25rem;text-decoration:none;color:var(--ink)}
+.logo span{background:linear-gradient(90deg,var(--violet),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+nav ul{display:flex;gap:20px;list-style:none;flex-wrap:wrap}
+nav a{color:var(--ink);text-decoration:none;font-weight:600;font-size:.95rem}
+nav a:hover{color:var(--violet)}
+
+/* ---------- HERO ---------- */
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center;padding:36px 0 64px;perspective:1200px}
+.eyebrow{display:inline-block;background:#fff;border:1px solid rgba(124,92,255,.3);color:var(--violet);
+  font-weight:700;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;padding:6px 14px;border-radius:999px;margin-bottom:18px;box-shadow:0 6px 18px rgba(124,92,255,.15)}
+.hero h1{font-size:clamp(2.4rem,6vw,4rem);font-weight:800;margin-bottom:14px}
+.hero h1 .grad{background:linear-gradient(92deg,var(--violet),var(--pink) 55%,var(--amber));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lede{font-size:1.13rem;color:var(--muted);max-width:34rem;margin-bottom:26px}
+.cta{display:flex;gap:14px;flex-wrap:wrap}
+.btn{display:inline-block;padding:13px 26px;border-radius:999px;font-weight:700;text-decoration:none;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-3px)}
+.btn-primary{background:linear-gradient(92deg,var(--violet),var(--pink));color:#fff;box-shadow:0 14px 30px rgba(160,80,220,.35)}
+.btn-ghost{background:#fff;color:var(--ink);border:1px solid rgba(23,20,43,.12);box-shadow:0 8px 20px rgba(60,40,160,.10)}
+
+/* avatar stage */
+.stage{position:relative;display:flex;justify-content:center;perspective:1000px}
+.avatar-card{position:relative;transform-style:preserve-3d;transition:transform .35s ease-out;will-change:transform}
+.avatar-float{animation:float 5s ease-in-out infinite;filter:drop-shadow(0 34px 34px rgba(80,50,180,.30))}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-16px) rotate(1.2deg)}}
+.blob{position:absolute;inset:8% 2%;background:linear-gradient(140deg,var(--violet),var(--pink) 60%,var(--amber));
+  border-radius:46% 54% 58% 42%/48% 44% 56% 52%;opacity:.9;animation:morph 10s ease-in-out infinite;z-index:-1}
+@keyframes morph{0%,100%{border-radius:46% 54% 58% 42%/48% 44% 56% 52%}50%{border-radius:56% 44% 44% 56%/44% 56% 46% 54%}}
+.chip{position:absolute;background:#fff;border-radius:16px;padding:8px 14px;font-weight:700;font-size:.85rem;
+  box-shadow:var(--shadow);transform:translateZ(70px);white-space:nowrap}
+.chip small{display:block;font-weight:600;color:var(--muted);font-size:.72rem}
+.chip-a{top:6%;left:-4%;animation:float 6s ease-in-out infinite}
+.chip-b{bottom:16%;right:-6%;animation:float 7s ease-in-out infinite reverse}
+.chip-c{bottom:-2%;left:2%;animation:float 5.5s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){.avatar-float,.blob,.chip{animation:none}}
+
+/* ---------- SECTIONS / 3D CARDS ---------- */
+section{margin-top:64px}
+section h2{font-size:clamp(1.7rem,4vw,2.3rem);font-weight:800;margin-bottom:8px}
+section h2 .grad{background:linear-gradient(92deg,var(--violet),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--muted);margin-bottom:28px;max-width:44rem}
+.card{background:var(--card);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.7);
+  border-radius:var(--radius);box-shadow:var(--shadow);padding:30px;transform-style:preserve-3d}
+.tilt{transition:transform .3s ease-out;will-change:transform}
+.grid{display:grid;gap:22px}
+.grid-2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.grid-3{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.stat{text-align:center}
+.stat .num{font-family:'Sora';font-size:2.2rem;font-weight:800;background:linear-gradient(92deg,var(--violet),var(--pink));
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.stat .lbl{color:var(--muted);font-weight:600;font-size:.92rem}
+
+/* timeline */
+.job{position:relative;padding-left:34px;margin-bottom:26px}
+.job::before{content:"";position:absolute;left:9px;top:10px;bottom:-26px;width:3px;border-radius:3px;
+  background:linear-gradient(var(--violet),var(--pink),var(--teal))}
+.job:last-child::before{display:none}
+.job::after{content:"";position:absolute;left:0;top:6px;width:21px;height:21px;border-radius:50%;
+  background:linear-gradient(140deg,var(--violet),var(--pink));box-shadow:0 0 0 5px rgba(124,92,255,.18),0 8px 16px rgba(124,92,255,.35)}
+.job h3{font-size:1.22rem}
+.job .meta{color:var(--violet);font-weight:700;font-size:.92rem;margin:2px 0 8px}
+.job p,.job li{color:var(--muted)}
+.job ul{margin:8px 0 0 18px}
+.tags{display:flex;flex-wrap:wrap;gap:9px;margin-top:6px}
+.tag{background:#fff;border:1px solid rgba(124,92,255,.28);color:var(--ink);font-weight:600;font-size:.88rem;
+  padding:7px 14px;border-radius:999px;box-shadow:0 5px 14px rgba(124,92,255,.10);transition:transform .2s}
+.tag:hover{transform:translateY(-3px) rotate(-1deg)}
+.skill-card h3{margin-bottom:12px;font-size:1.08rem}
+.quote{font-size:1.02rem;color:var(--muted);font-style:italic}
+.quote b{color:var(--ink);font-style:normal}
+.contact{text-align:center;padding:52px 30px}
+.contact h2{margin-bottom:10px}
+.contact p{color:var(--muted);max-width:36rem;margin:0 auto 26px}
+footer{text-align:center;color:var(--muted);font-size:.9rem;padding:44px 0 8px}
+@media(max-width:820px){
+  .hero{grid-template-columns:1fr;text-align:center;padding-top:14px}
+  .hero p.lede{margin-inline:auto}.cta{justify-content:center}
+  .chip-a{left:0}.chip-b{right:0}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav aria-label="Main">
+    <a class="logo" href="#top">Eshima<span> Uppal</span></a>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero" id="top">
+    <div>
+      <span class="eyebrow">London, United Kingdom</span>
+      <h1>Hi, I'm <span class="grad">Eshima Uppal</span> 👋</h1>
+      <p class="lede">Technology Analyst at <strong>Infosys</strong> and Forward Deployed Engineer for
+        <strong>Metro Bank UK</strong> — building and testing APIs with Kubernetes and Generative AI,
+        on a foundation of Finacle/FEBA banking platforms, SRE and incident management.</p>
+      <div class="cta">
+        <a class="btn btn-primary" href="mailto:eshima.uppal@gmail.com">Get in touch</a>
+        <a class="btn btn-ghost" href="https://www.linkedin.com/in/eshima-uppal" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <a class="btn btn-ghost" href="#experience">My experience</a>
+      </div>
+    </div>
+
+    <div class="stage" aria-hidden="true">
+      <div class="avatar-card" id="avatarCard">
+        <div class="blob"></div>
+        <div class="avatar-float">
+          <!-- 3D-style avatar, drawn with SVG gradients & shading -->
+          <svg width="300" height="360" viewBox="0 0 300 360" role="img" aria-label="Illustrated 3D-style avatar of Eshima Uppal">
+            <defs>
+              <radialGradient id="skin" cx="42%" cy="34%" r="80%">
+                <stop offset="0%" stop-color="#f6c9a0"/><stop offset="70%" stop-color="#e8a878"/><stop offset="100%" stop-color="#d18d5c"/>
+              </radialGradient>
+              <linearGradient id="hair" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#4a2c20"/><stop offset="55%" stop-color="#2b1810"/><stop offset="100%" stop-color="#170c07"/>
+              </linearGradient>
+              <linearGradient id="blazer" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#8b6dff"/><stop offset="60%" stop-color="#6a45e8"/><stop offset="100%" stop-color="#4c2bb5"/>
+              </linearGradient>
+              <linearGradient id="top" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#ffffff"/><stop offset="100%" stop-color="#e9e4ff"/>
+              </linearGradient>
+              <radialGradient id="cheek" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#ff9db8" stop-opacity=".85"/><stop offset="100%" stop-color="#ff9db8" stop-opacity="0"/>
+              </radialGradient>
+              <linearGradient id="laptop" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#3a3560"/><stop offset="100%" stop-color="#17142b"/>
+              </linearGradient>
+            </defs>
+            <!-- hair back -->
+            <path d="M62 150 C52 62 96 22 150 22 C204 22 248 62 238 150 C244 214 232 252 214 268 L86 268 C68 252 56 214 62 150Z" fill="url(#hair)"/>
+            <!-- neck & body -->
+            <rect x="134" y="196" width="32" height="44" rx="14" fill="#dd9a68"/>
+            <path d="M150 232 C104 232 66 258 56 308 L52 360 L248 360 L244 308 C234 258 196 232 150 232Z" fill="url(#blazer)"/>
+            <path d="M122 238 L150 306 L178 238 C166 232 134 232 122 238Z" fill="url(#top)"/>
+            <path d="M122 238 L150 306 L138 360 L96 360 C104 306 112 266 122 238Z" fill="#5a38cf" opacity=".55"/>
+            <path d="M178 238 L150 306 L162 360 L204 360 C196 306 188 266 178 238Z" fill="#3f24a0" opacity=".45"/>
+            <!-- necklace -->
+            <path d="M128 244 Q150 264 172 244" fill="none" stroke="#ffb347" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="150" cy="258" r="6" fill="#ffb347"/>
+            <!-- face -->
+            <ellipse cx="150" cy="138" rx="66" ry="76" fill="url(#skin)"/>
+            <!-- hair front sweep -->
+            <path d="M84 132 C78 62 116 38 152 40 C196 42 222 74 216 132 C210 92 188 70 150 70 C112 70 90 94 84 132Z" fill="url(#hair)"/>
+            <path d="M84 132 C86 180 92 214 104 238 L84 244 C72 206 74 164 84 132Z" fill="url(#hair)"/>
+            <path d="M216 132 C214 180 208 214 196 238 L216 244 C228 206 226 164 216 132Z" fill="url(#hair)"/>
+            <!-- brows, eyes, lashes -->
+            <path d="M104 128 Q120 118 136 127" fill="none" stroke="#3a2115" stroke-width="5" stroke-linecap="round"/>
+            <path d="M164 127 Q180 118 196 128" fill="none" stroke="#3a2115" stroke-width="5" stroke-linecap="round"/>
+            <ellipse cx="120" cy="144" rx="11" ry="13" fill="#fff"/>
+            <ellipse cx="180" cy="144" rx="11" ry="13" fill="#fff"/>
+            <circle cx="120" cy="146" r="7" fill="#2b1810"/><circle cx="180" cy="146" r="7" fill="#2b1810"/>
+            <circle cx="123" cy="142" r="2.6" fill="#fff"/><circle cx="183" cy="142" r="2.6" fill="#fff"/>
+            <path d="M108 136 Q120 128 132 136" fill="none" stroke="#2b1810" stroke-width="4" stroke-linecap="round"/>
+            <path d="M168 136 Q180 128 192 136" fill="none" stroke="#2b1810" stroke-width="4" stroke-linecap="round"/>
+            <!-- nose, cheeks, smile -->
+            <path d="M150 152 Q156 168 149 174" fill="none" stroke="#c47f4e" stroke-width="4" stroke-linecap="round"/>
+            <ellipse cx="106" cy="176" rx="17" ry="11" fill="url(#cheek)"/>
+            <ellipse cx="194" cy="176" rx="17" ry="11" fill="url(#cheek)"/>
+            <path d="M128 188 Q150 206 172 188 Q150 196 128 188Z" fill="#b84a63"/>
+            <path d="M132 189 Q150 202 168 189 Q150 195 132 189Z" fill="#fff"/>
+            <!-- earrings -->
+            <circle cx="84" cy="168" r="6" fill="#ffb347"/><circle cx="216" cy="168" r="6" fill="#ffb347"/>
+            <!-- laptop -->
+            <g transform="rotate(-4 150 330)">
+              <rect x="94" y="296" width="112" height="72" rx="10" fill="url(#laptop)"/>
+              <rect x="103" y="305" width="94" height="54" rx="6" fill="#221d45"/>
+              <text x="150" y="340" text-anchor="middle" font-family="monospace" font-size="21" font-weight="bold" fill="#22c7b8">&lt;/&gt;</text>
+            </g>
+            <!-- sparkles -->
+            <path d="M44 92 l4 12 12 4 -12 4 -4 12 -4-12 -12-4 12-4Z" fill="#ffb347"/>
+            <path d="M252 70 l3 9 9 3 -9 3 -3 9 -3-9 -9-3 9-3Z" fill="#ff6eb4"/>
+            <circle cx="262" cy="150" r="6" fill="#22c7b8"/><circle cx="38" cy="190" r="5" fill="#7c5cff"/>
+          </svg>
+        </div>
+        <div class="chip chip-a">Forward Deployed Engineer<small>Metro Bank UK · Infosys</small></div>
+        <div class="chip chip-b">APIs · Kubernetes<small>Generative AI · CI/CD</small></div>
+        <div class="chip chip-c">Finacle · FEBA · SRE<small>Banking technology</small></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ABOUT -->
+  <section id="about" aria-labelledby="about-h">
+    <h2 id="about-h">About <span class="grad">me</span></h2>
+    <p class="sub">Banking technology specialist who keeps critical systems calm — and now builds the APIs behind them.</p>
+    <div class="card tilt">
+      <p>I'm a Technology Analyst at Infosys, working as a Forward Deployed Engineer for Metro Bank UK since
+      January 2026, building, developing and testing APIs with Kubernetes, GitHub Copilot / Generative
+      AI-assisted coding and CI/CD.</p>
+      <p style="margin-top:14px">Before that, my home ground was production support and incident management in
+      banking: Support Lead and Incident Coordinator for critical production issues, part of an SRE team driving
+      stability, automation and process improvement, with deep knowledge of the Finacle suite and FEBA
+      (Finacle E-Banking Application). I'm proactive, analytical, and known for staying calm and organised
+      under pressure.</p>
+    </div>
+    <div class="grid grid-3" style="margin-top:22px">
+      <div class="card tilt stat"><div class="num">50+</div><div class="lbl">production services supported at ANZ</div></div>
+      <div class="card tilt stat"><div class="num">99.9%</div><div class="lbl">service availability maintained</div></div>
+      <div class="card tilt stat"><div class="num">40%</div><div class="lbl">reduction in mean time to resolution</div></div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience" aria-labelledby="exp-h">
+    <h2 id="exp-h">Work <span class="grad">experience</span></h2>
+    <p class="sub">From banking production floors in Pune and Melbourne to forward-deployed engineering in London.</p>
+    <div class="card">
+      <article class="job">
+        <h3>Technology Analyst — Forward Deployed Engineer, Metro Bank UK</h3>
+        <p class="meta">Infosys · London, United Kingdom · Jan 2026 – Present</p>
+        <ul>
+          <li>Building, developing and testing APIs for Metro Bank UK, end-to-end delivery.</li>
+          <li>Kubernetes-based services with CI/CD pipelines.</li>
+          <li>GitHub Copilot / Generative AI-assisted coding in day-to-day development.</li>
+        </ul>
+      </article>
+      <article class="job">
+        <h3>Production / Application Support — ANZ</h3>
+        <p class="meta">Infosys · Melbourne, Australia · Nov 2024 – Nov 2025</p>
+        <ul>
+          <li>Supported 50+ production services, maintaining 99.9% availability.</li>
+          <li>Cut false alerts by 35% and reduced mean time to resolution (MTTR) by 40%.</li>
+          <li>Incident coordination, root-cause analysis and release support.</li>
+        </ul>
+      </article>
+      <article class="job">
+        <h3>Systems Engineering &amp; Banking Production Support</h3>
+        <p class="meta">Infosys · Pune, India · Aug 2019 – Nov 2022</p>
+        <ul>
+          <li>Finacle / FEBA banking application support, incident and request management.</li>
+          <li>Oracle SQL, New Relic monitoring, ServiceNow, Control-M batch/job monitoring and runbooks.</li>
+          <li>SRE practices: stability, automation and process improvement.</li>
+        </ul>
+      </article>
+      <article class="job">
+        <h3>B.Tech, Information Technology</h3>
+        <p class="meta">SRM University · 2015 – 2019</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills" aria-labelledby="skills-h">
+    <h2 id="skills-h">Skills &amp; <span class="grad">toolbox</span></h2>
+    <p class="sub">The stack I reach for across engineering, reliability and banking platforms.</p>
+    <div class="grid grid-2">
+      <div class="card tilt skill-card"><h3>🚀 Engineering &amp; Delivery</h3>
+        <div class="tags"><span class="tag">API Development &amp; Testing</span><span class="tag">Kubernetes</span>
+        <span class="tag">GitHub Copilot / GenAI</span><span class="tag">CI/CD</span><span class="tag">Python</span><span class="tag">Oracle SQL</span></div></div>
+      <div class="card tilt skill-card"><h3>🛡️ Reliability &amp; Operations</h3>
+        <div class="tags"><span class="tag">SRE</span><span class="tag">Incident Management</span><span class="tag">Production Support</span>
+        <span class="tag">ServiceNow</span><span class="tag">Splunk</span><span class="tag">New Relic</span><span class="tag">Control-M</span></div></div>
+      <div class="card tilt skill-card"><h3>🏦 Banking Platforms</h3>
+        <div class="tags"><span class="tag">Finacle</span><span class="tag">FEBA</span><span class="tag">Core Banking</span>
+        <span class="tag">Banking Workflows</span><span class="tag">Change Management</span></div></div>
+      <div class="card tilt skill-card"><h3>🤝 Ways of Working</h3>
+        <div class="tags"><span class="tag">Stakeholder Coordination</span><span class="tag">Root-Cause Analysis</span>
+        <span class="tag">Team Leadership</span><span class="tag">Clear Communication</span></div></div>
+    </div>
+    <div class="grid grid-2" style="margin-top:22px">
+      <div class="card tilt"><p class="quote">“Calm, organised and dependable under pressure; methodical with complex issues
+        and a clear communicator.”<br><b>— Rodney Andonopoulos, Principal Consultant (Service Delivery)</b></p></div>
+      <div class="card tilt"><p class="quote">“Dedicated, adaptable and proactive, with strong technical skills,
+        ownership and problem-solving.”<br><b>— Saravanan Rudrakoti, Senior Manager, Infosys</b></p></div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" aria-labelledby="contact-h">
+    <div class="card tilt contact">
+      <h2 id="contact-h">Let's <span class="grad">talk</span> 💬</h2>
+      <p>Based in London and open to conversations about banking technology, platform engineering,
+         reliability and functional roles. A downloadable PDF résumé is available on request — just ask.</p>
+      <div class="cta" style="justify-content:center">
+        <a class="btn btn-primary" href="mailto:eshima.uppal@gmail.com">eshima.uppal@gmail.com</a>
+        <a class="btn btn-ghost" href="https://www.linkedin.com/in/eshima-uppal" target="_blank" rel="noopener">LinkedIn ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>© 2026 Eshima Uppal · London, United Kingdom · Built with HTML, CSS &amp; a little 3D magic ✨</footer>
+</div>
+
+<script>
+// Parallax 3D tilt — avatar + cards follow the mouse; respects reduced-motion & touch.
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce || !window.matchMedia('(hover: hover)').matches) return;
+  function tilt(el, max){
+    el.addEventListener('mousemove', function(e){
+      var r = el.getBoundingClientRect();
+      var x = (e.clientX - r.left) / r.width - .5;
+      var y = (e.clientY - r.top) / r.height - .5;
+      el.style.transform = 'rotateY(' + (x*max) + 'deg) rotateX(' + (-y*max) + 'deg)';
+    });
+    el.addEventListener('mouseleave', function(){ el.style.transform = ''; });
+  }
+  var avatar = document.getElementById('avatarCard');
+  if (avatar) tilt(avatar, 16);
+  document.querySelectorAll('.tilt').forEach(function(c){ tilt(c, 6); });
+})();
+</script>
+</body>
+</html>
