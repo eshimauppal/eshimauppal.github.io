@@ -35,7 +35,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:
 .nav-links{display:flex;gap:clamp(14px,3vw,36px);font-family:'Space Grotesk',monospace;font-size:12px;letter-spacing:.18em;text-transform:uppercase}
 .nav-links a{text-decoration:none;opacity:.85;transition:opacity .25s}
 .nav-links a:hover{opacity:1;color:var(--amber)}
-@media(max-width:640px){.nav-links a:nth-child(-n+2){display:none}}
+@media(max-width:640px){.nav-links{gap:14px;font-size:10.5px}}
 
 /* hero */
 .hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;
@@ -93,6 +93,36 @@ h1 .serif{text-transform:none;font-size:.92em;color:var(--amber);letter-spacing:
   .photo-card{width:min(320px,78vw)}
   .chip-1{left:0}.chip-3{display:none}.chip-2{right:0}
 }
+
+
+/* interactive animated avatar hero */
+.hero{justify-content:center;text-align:center;padding-top:120px;padding-bottom:56px}
+.hero .kicker{justify-content:center}.hero .kicker::after{content:"";width:44px;height:1px;background:var(--amber)}
+.hero-grid{display:flex;flex-direction:column;align-items:center;gap:8px}
+h1{font-size:clamp(52px,11vw,168px)}
+.hero-sub{margin:10px auto 4px;max-width:720px;font-size:clamp(16px,2vw,22px)}
+.hero-cta{justify-content:center;margin:20px 0 6px}
+.avatar-stage{position:relative;perspective:1200px;margin:6px auto 2px;width:min(520px,86vw)}
+.avatar-ring{position:absolute;inset:6% 2%;border-radius:50%;border:1px solid rgba(255,180,84,.35);
+ box-shadow:0 0 90px rgba(255,107,74,.28),inset 0 0 70px rgba(139,124,255,.22);animation:ringPulse 5s ease-in-out infinite}
+@keyframes ringPulse{0%,100%{transform:scale(1);opacity:.75}50%{transform:scale(1.035);opacity:1}}
+.avatar-float{position:relative;animation:avatarFloat 5.5s ease-in-out infinite;will-change:transform}
+@keyframes avatarFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-16px)}}
+.avatar-card{position:relative;border-radius:50%;overflow:hidden;aspect-ratio:1;transform-style:preserve-3d;
+ transition:transform .25s ease-out;box-shadow:0 50px 110px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.16);
+ -webkit-mask-image:radial-gradient(circle,#000 62%,transparent 72%);mask-image:radial-gradient(circle,#000 62%,transparent 72%)}
+.avatar-card img{width:100%;height:100%;object-fit:cover;object-position:50% 18%;display:block;
+ animation:blinkPulse 4.6s ease-in-out infinite;will-change:transform,filter}
+@keyframes blinkPulse{0%,92%,100%{transform:scale(1);filter:brightness(1.05) saturate(1.06)}
+ 94%{transform:scale(1.012,.982);filter:brightness(1.14) saturate(1.1)}96%{transform:scale(1);filter:brightness(1.05)}}
+.avatar-shadow{width:56%;height:26px;margin:-14px auto 0;border-radius:50%;background:radial-gradient(ellipse,rgba(0,0,0,.65),transparent 70%);
+ animation:shadowPulse 5.5s ease-in-out infinite}
+@keyframes shadowPulse{0%,100%{transform:scaleX(1);opacity:.8}50%{transform:scaleX(.82);opacity:.5}}
+.avatar-stage .chip{animation:float 5s ease-in-out infinite}
+.avatar-stage .chip-1{top:14%;left:-8%}.avatar-stage .chip-2{bottom:18%;right:-9%;left:auto}
+.avatar-stage .chip-3{top:52%;left:-13%}
+@media(max-width:900px){.avatar-stage{width:min(400px,88vw)}
+ .avatar-stage .chip-1{left:0}.avatar-stage .chip-2{right:0}.avatar-stage .chip-3{display:none}}
 
 /* marquee */
 .marquee{border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;padding:18px 0;background:var(--bg2)}
@@ -196,7 +226,7 @@ footer.site{padding:30px clamp(20px,4vw,56px);border-top:1px solid var(--line);d
 <nav aria-label="Main">
   <a class="logo" href="#top">ESHIMA<span>.</span>UPPAL</a>
   <div class="nav-links">
-    <a href="#work">Work</a><a href="#skills">Skills</a><a href="#journey">Journey</a><a href="#contact">Contact</a>
+    <a href="#about">About</a><a href="#work">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
   </div>
 </nav>
 
@@ -204,35 +234,28 @@ footer.site{padding:30px clamp(20px,4vw,56px);border-top:1px solid var(--line);d
   <div class="glow glow-a"></div><div class="glow glow-b"></div>
   <p class="kicker">London, UK — Banking Technology</p>
   <div class="hero-grid">
-    <div>
-      <h1>
-        <span class="row"><span>Eshima</span></span>
-        <span class="row"><span class="outline">Uppal</span> <span class="serif">builds</span></span>
-      </h1>
-      <p class="hero-sub"><b>Forward Deployed Engineer</b> for Metro Bank UK at Infosys — building, developing and
-        testing APIs on Kubernetes, with Generative AI in the loop. Banking platforms, reliability and
-        calm incident response are my home turf.</p>
-      <div class="hero-cta">
-        <a class="btn btn-solid" href="#work">See the work ↓</a>
-        <a class="btn btn-ghost" href="mailto:eshima.uppal@gmail.com">eshima.uppal@gmail.com</a>
+    <h1>
+      <span class="row"><span>Hi, I&rsquo;m</span></span>
+      <span class="row"><span class="outline">Eshima</span></span>
+    </h1>
+    <div class="avatar-stage" id="avatarStage">
+      <div class="avatar-ring" aria-hidden="true"></div>
+      <div class="avatar-float">
+        <div class="avatar-card" id="avatarCard">
+          <img src="profile.jpg" alt="3D animated avatar of Eshima Uppal">
+        </div>
       </div>
-    </div>
-    <div class="photo-wrap">
-      <div class="avatar-orb" aria-hidden="true">
-        <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
-          <circle cx="32" cy="24" r="11" fill="#2a1608"/>
-          <path d="M12 56c3-11 11-16 20-16s17 5 20 16" fill="#2a1608"/>
-          <circle cx="27.5" cy="23" r="1.8" fill="#ffb454"/><circle cx="36.5" cy="23" r="1.8" fill="#ffb454"/>
-          <path d="M27 29c2 2 8 2 10 0" stroke="#ffb454" stroke-width="2" stroke-linecap="round"/>
-        </svg>
-      </div>
-      <div class="photo-card" id="photoCard">
-        <img src="profile.jpg" alt="Portrait of Eshima Uppal">
-        <div class="photo-tag">Forward Deployed Engineer<b>Eshima Uppal</b></div>
-      </div>
+      <div class="avatar-shadow" aria-hidden="true"></div>
       <span class="chip chip-1">APIs · Kubernetes</span>
       <span class="chip chip-2">Finacle · FEBA · SRE</span>
       <span class="chip chip-3">GenAI-assisted delivery</span>
+    </div>
+    <p class="hero-sub"><b>Forward Deployed Engineer</b> driving reliable banking platforms for Metro Bank UK
+      at Infosys — building, developing and testing APIs on Kubernetes, with Generative AI in the loop.
+      Reliability and calm incident response are my home turf.</p>
+    <div class="hero-cta">
+      <a class="btn btn-solid" href="#work">See the work ↓</a>
+      <a class="btn btn-ghost" href="mailto:eshima.uppal@gmail.com">Contact me</a>
     </div>
   </div>
 </header>
@@ -409,7 +432,14 @@ if(matchMedia('(hover:hover) and (pointer:fine)').matches &&
       el.style.transform=`rotateY(${x*max}deg) rotateX(${-y*max}deg)`});
     el.addEventListener('mouseleave',()=>el.style.transform='');
   };
-  tilt(document.getElementById('photoCard'),14);
+  const av=document.getElementById('avatarCard'),stage=document.getElementById('avatarStage');
+  if(av&&stage){let raf=null;
+    addEventListener('mousemove',e=>{if(raf)return;raf=requestAnimationFrame(()=>{raf=null;
+      const r=stage.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
+      const x=Math.max(-1,Math.min(1,(e.clientX-cx)/innerWidth*2));
+      const y=Math.max(-1,Math.min(1,(e.clientY-cy)/innerHeight*2));
+      av.style.transform=`rotateY(${x*16}deg) rotateX(${-y*11}deg) translate(${x*10}px,${y*7}px)`;});});
+    document.addEventListener('mouseleave',()=>av.style.transform='');}
   document.querySelectorAll('.work.tilt').forEach(el=>tilt(el,6));
 }
 </script>
